@@ -1,0 +1,104 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "esther-ineq"
+version = "0.1.0"
+description = "Epidemiological Statistics Toolkit for Health Inequality Estimation and Reporting in Python"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.10"
+authors = [
+    { name = "Akram Hernández" },
+]
+keywords = [
+    "epidemiology",
+    "health-inequality",
+    "health-equity",
+    "concentration-index",
+    "erreygers",
+    "wagstaff",
+    "sii",
+    "rii",
+    "who-heat",
+    "complex-surveys",
+    "equiplot",
+    "strobe-equity",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+polars = ["polars>=1.0"]
+svy = ["svy>=0.35"]
+formula = ["formulaic>=1.0"]
+interactive = ["plotly>=5.18"]
+office = ["openpyxl>=3.1", "python-docx>=1.1"]
+all = [
+    "polars>=1.0",
+    "svy>=0.35",
+    "formulaic>=1.0",
+    "plotly>=5.18",
+    "openpyxl>=3.1",
+    "python-docx>=1.1",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "polars>=1.0",
+    "plotly>=5.18",
+    "openpyxl>=3.1",
+    "python-docx>=1.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/esther_ineq"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/docs",
+    "/examples",
+    "/LICENSE",
+    "/README.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+check_untyped_defs = true
+ignore_missing_imports = true
