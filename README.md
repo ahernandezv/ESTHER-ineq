@@ -38,9 +38,15 @@
 ## Installation
 
 ```bash
+pip install esther-ineq
+# With optional Polars, Plotly, and Office exporters:
+pip install "esther-ineq[all]"
+```
+
+For local editable development:
+
+```bash
 pip install -e .
-# Or with optional Polars, Plotly, and Office exporters:
-pip install -e ".[all]"
 ```
 
 ---
@@ -60,7 +66,7 @@ svy = ei.SurveyHealthData(
     psu="cluster_id",
 )
 
-# 2. Erreygers Concentration Index across Urban vs. Rural domains + Wald F-test
+# 2. Erreygers concentration index across urban vs. rural domains + Wald F-test
 res_ci = svy.concentration_index(
     outcome="stunting",
     rank="wealth_score",
@@ -68,7 +74,7 @@ res_ci = svy.concentration_index(
     by="area",
     favorable=False,
 )
-print(res_ci.summary(lang="es"))
+print(res_ci.summary())  # Default English; pass lang="es" or lang="pt" if needed
 
 # 3. Epidemiological SII & RII + LaTeX booktabs table & STROBE-Equity note
 res_sii = svy.sii_rii(
@@ -77,7 +83,7 @@ res_sii = svy.sii_rii(
     favorable=True,
     scale=100.0,
 )
-print(res_sii.to_latex(lang="es"))
+print(res_sii.to_latex())
 
 # 4. Reference-invariant Wagstaff decomposition
 decomp = svy.decompose_wagstaff(
@@ -86,16 +92,15 @@ decomp = svy.decompose_wagstaff(
     method="erreygers",
     bootstrap_reps=200,
 )
-fig, ax = decomp.plot(lang="es")
+fig, ax = decomp.plot()
 
-# 5. Pelotas Equiplot with Top/Bottom inequality pattern classification
+# 5. Pelotas equiplot with top/bottom inequality pattern classification
 fig_eq, ax_eq = svy.equiplot(
     outcome="full_immunization",
     subgroup="wealth_quintile",
     by="region",
     scale=100.0,
     diagnose_pattern=True,
-    lang="es",
 )
 ```
 
@@ -104,10 +109,14 @@ fig_eq, ax_eq = svy.equiplot(
 ## Documentation
 
 See the [`docs/`](docs/index.md) directory for:
-- [User Guide & Overview](docs/index.md)
-- [Mathematical Methodology & Variance Formulas](docs/methodology.md)
-- [R (CRAN), Python, and Stata Ecosystem Benchmark](docs/ecosystem_benchmark.md)
-- [API Reference](docs/api_reference.md)
+- [User guide and overview](docs/index.md)
+- [Mathematical methodology and variance formulas](docs/methodology.md)
+- [R (CRAN), Python, and Stata ecosystem benchmark](docs/ecosystem_benchmark.md)
+- [API reference](docs/api_reference.md)
+
+## Acknowledgments
+
+This work was supported in part by complimentary access to Google Antigravity and Gemini 4 Argon to accelerate scientific workflows.
 
 ## License
 
