@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from esther_ineq._dataframe import to_clean_float_array
+from esther_ineq._dataframe import ensure_pandas_df, to_clean_float_array
 from esther_ineq.core.containers import GroupedHealthData, SurveyHealthData
 from esther_ineq.measures.concentration import _coerce_survey_container
 from esther_ineq.plots.palettes import apply_editorial_style, get_palette
@@ -38,9 +38,12 @@ def equiplot(
     outcome: str | None = None,
     subgroup: str | None = None,
     by: str | None = None,
+    columns: list[str] | None = None,
     scale: float = 1.0,
     favorable: bool = True,
     diagnose_pattern: bool = False,
+    sort_by: str | None = None,
+    ascending: bool = True,
     palette: str = "pelotas",
     title: str | None = None,
     xlabel: str | None = None,
@@ -51,12 +54,48 @@ def equiplot(
     ax: Any | None = None,
     weights: str | None = None,
 ) -> Any:
-    """Create a publication-grade horizontal Equiplot (`matplotlib` or `plotly`)."""
+    """Create a publication-grade horizontal Equiplot (`matplotlib` or `plotly`).
+
+    Supports three input formats seamlessly:
+    1. Complex survey microdata (`SurveyHealthData` or `DataFrame` with `outcome` and `subgroup`),
+    2. Pre-aggregated long tables (`GroupedHealthData`), and
+    3. Wide subgroup tables matching Stata's `equiplot q1 q2 q3 q4 q5, over(by)` (`columns=[...]`).
+    """
     summary_df, sub_levels, out_var, sub_var, by_var = _prepare_equiplot_table(
-        data=data, outcome=outcome, subgroup=subgroup, by=by, scale=scale, weights=weights
+        data=data,
+        outcome=outcome,
+        subgroup=subgroup,
+        by=by,
+        columns=columns,
+        scale=scale,
+        weights=weights,
     )
 
     rows_labels = summary_df["__row__"].unique().tolist()
+    if sort_by is not None and len(rows_labels) > 1:
+        sb = sort_by.lower().strip()
+
+        def _row_sort_key(r_name: str) -> float:
+            vals = summary_df.loc[summary_df["__row__"] == r_name, "__val__"].to_numpy(dtype=np.float64)
+            if len(vals) == 0:
+                return 0.0
+            if sb == "gap":
+                return float(np.max(vals) - np.min(vals))
+            if sb == "min":
+                return float(np.min(vals))
+            if sb == "max":
+                return float(np.max(vals))
+            if sb == "mean":
+                return float(np.mean(vals))
+            if sb == "first":
+                return float(vals[0])
+            if sb == "last":
+                return float(vals[-1])
+            raise ValueError(
+                "`sort_by` must be one of `'gap'`, `'min'`, `'max'`, `'mean'`, `'first'`, `'last'`, or `None`."
+            )
+
+        rows_labels = sorted(rows_labels, key=_row_sort_key, reverse=not ascending)
     colors = get_palette(palette, n=len(sub_levels))
     plot_title = (
         title
@@ -187,9 +226,31 @@ def _prepare_equiplot_table(
     outcome: str | None,
     subgroup: str | None,
     by: str | None,
+    columns: list[str] | None,
     scale: float,
     weights: str | None,
 ) -> tuple[pd.DataFrame, list[Any], str, str, str | None]:
+    if columns is not None:
+        if len(columns) < 2:
+            raise ValueError("`columns` for wide-format `equiplot` must include at least 2 subgroup columns.")
+        df_w_raw, _ = ensure_pandas_df(data)
+        df_w = df_w_raw.copy()
+        for col in columns:
+            if col not in df_w.columns:
+                raise KeyError(f"Wide column `{col}` not found in data columns: {list(df_w.columns)}.")
+        if by is not None and by not in df_w.columns:
+            raise KeyError(f"`by={by!r}` not found in data columns.")
+        out_label = outcome or "estimate"
+        sub_label = subgroup or "subgroup"
+        rows_wide: list[dict[str, Any]] = []
+        for idx, row in df_w.iterrows():
+            r_name = str(row[by]) if by is not None else str(idx)
+            for col in columns:
+                val = float(row[col]) * scale if pd.notna(row[col]) else float("nan")
+                if np.isfinite(val):
+                    rows_wide.append({"__row__": r_name, "__sub__": col, "__val__": val})
+        return pd.DataFrame(rows_wide), list(columns), out_label, sub_label, by
+
     if isinstance(data, GroupedHealthData):
         df = data.df.copy()
         sg_col = subgroup or data.subgroup

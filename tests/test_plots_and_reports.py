@@ -23,16 +23,36 @@ class TestPlotsAndReports(unittest.TestCase):
         df = ei.datasets.load_survey_mch(n=400, seed=10)
         svy = ei.SurveyHealthData(df, weights="sample_weight", strata="stratum_id", psu="cluster_id")
 
-        # 1. Equiplot with pattern diagnostic
+        # 1. Equiplot with pattern diagnostic + Stata-style wide columns & sorting
         fig1, ax1 = svy.equiplot(
             outcome="full_immunization",
             subgroup="wealth_quintile",
             by="region",
             scale=100.0,
             diagnose_pattern=True,
+            sort_by="gap",
             lang="es",
         )
         self.assertIsNotNone(fig1)
+
+        wide_df = (
+            df.groupby(["region", "wealth_quintile"], observed=True)["full_immunization"]
+            .mean()
+            .unstack("wealth_quintile")
+            .reset_index()
+        )
+        q_cols = [c for c in wide_df.columns if c != "region"]
+        wide_df.columns = ["region"] + [f"Q{c}" for c in q_cols]
+        fig_w, ax_w = ei.equiplot(
+            wide_df,
+            columns=[f"Q{c}" for c in q_cols],
+            by="region",
+            outcome="full_immunization",
+            subgroup="wealth_quintile",
+            scale=100.0,
+            sort_by="max",
+        )
+        self.assertIsNotNone(fig_w)
 
         # 2. Concentration Curve with simultaneous bands
         cres = svy.curve("stunting", rank="wealth_score", by="area", simultaneous_bands=True)

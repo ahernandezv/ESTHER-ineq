@@ -94,14 +94,18 @@ decomp = svy.decompose_wagstaff(
 )
 fig, ax = decomp.plot()
 
-# 5. Pelotas equiplot with top/bottom inequality pattern classification
+# 5. Pelotas equiplot directly from survey microdata (no manual collapse/reshape needed)
 fig_eq, ax_eq = svy.equiplot(
     outcome="full_immunization",
     subgroup="wealth_quintile",
     by="region",
     scale=100.0,
     diagnose_pattern=True,
+    sort_by="gap",
 )
+
+# Or from a Stata-style wide subgroup table:
+# ei.equiplot(df_wide, columns=["Q1", "Q2", "Q3", "Q4", "Q5"], by="dpto", outcome="cloro")
 ```
 
 ---
@@ -113,6 +117,13 @@ See the [`docs/`](docs/index.md) directory for:
 - [Mathematical methodology and variance formulas](docs/methodology.md)
 - [R (CRAN), Python, and Stata ecosystem benchmark](docs/ecosystem_benchmark.md)
 - [API reference](docs/api_reference.md)
+
+## Methodological Credits & References
+
+- **ICEH Pelotas Equiplot & Inequality Patterns:** International Center for Equity in Health (ICEH), Federal University of Pelotas (`equidade.org/equiplot`; Barros & Victora).
+- **WHO Health Inequality Monitor:** Schlotheuber & Hosseinpoor (2022), *International Journal of Environmental Research and Public Health* (`healthequal` / HEAT).
+- **Rank-Dependent Concentration Indices & Decompositions:** O'Donnell, van Doorslaer, Wagstaff & Lindelow (2008); O'Donnell, O'Neill, Van Ourti & Walsh (2016, `conindex`); Heckley, Gerdtham & Kjellsson (2016); Ríos-Ávila (2020, `oaxaca_rif`).
+- **Epidemiological SII, RII, and Reporting:** Moreno-Betancur et al. (2015); Welch et al. (2025, `STROBE-Equity`).
 
 ## Acknowledgments
 
