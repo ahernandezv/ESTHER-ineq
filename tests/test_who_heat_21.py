@@ -5,7 +5,6 @@ from __future__ import annotations
 import unittest
 
 import numpy as np
-import pandas as pd
 
 import esther_ineq as ei
 from esther_ineq.measures.who_heat import ALL_ORDERED_MEASURES, ALL_UNORDERED_MEASURES

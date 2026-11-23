@@ -8,7 +8,6 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from esther_ineq.core.containers import SurveyHealthData
 from esther_ineq.core.influence import (
     influence_atkinson,
     influence_concentration_index,

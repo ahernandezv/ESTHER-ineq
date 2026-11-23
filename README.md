@@ -2,7 +2,10 @@
 
 **Epidemiological Statistics Toolkit for Health Inequality Estimation and Reporting in Python**
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3+-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![PyPI version](https://img.shields.io/pypi/v/esther-ineq.svg)](https://pypi.org/project/esther-ineq/)
+[![CI](https://github.com/ahernandezv/ESTHER-ineq/actions/workflows/ci.yml/badge.svg)](https://github.com/ahernandezv/ESTHER-ineq/actions/workflows/ci.yml)
+[![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg)](https://ahernandezv.github.io/ESTHER-ineq/)
+[![License: GPL v3+](https://img.shields.io/badge/License-GPLv3+-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
 `ESTHER-ineq` (`esther-ineq`) is a scientific Python library uniting **complex-survey health econometrics** (World Bank *Analyzing Health Equity*, Stata `conindex` / `lorenz` / `oaxaca_rif`, R `convey` / `rineq`) and **epidemiological health inequality surveillance & reporting** (WHO Health Inequality Monitor `healthequal` / HEAT, Pelotas ICEH `ICEHmeasures` / `equiplot`, UKHSA `PHEindicatormethods`, Moreno-Betancur GLMs, and **STROBE-Equity 2025**).
@@ -124,6 +127,20 @@ See the [`docs/`](docs/index.md) directory for:
 - **WHO Health Inequality Monitor:** Schlotheuber & Hosseinpoor (2022), *International Journal of Environmental Research and Public Health* (`healthequal` / HEAT).
 - **Rank-Dependent Concentration Indices & Decompositions:** O'Donnell, van Doorslaer, Wagstaff & Lindelow (2008); O'Donnell, O'Neill, Van Ourti & Walsh (2016, `conindex`); Heckley, Gerdtham & Kjellsson (2016); Ríos-Ávila (2020, `oaxaca_rif`).
 - **Epidemiological SII, RII, and Reporting:** Moreno-Betancur et al. (2015); Welch et al. (2025, `STROBE-Equity`).
+
+## Citation
+
+If you use `ESTHER-ineq` in academic research or public health surveillance reports, please cite:
+
+```bibtex
+@software{hernandez_vasquez_esther_ineq_2026,
+  author       = {Hern{\'a}ndez-V{\'a}squez, Akram},
+  title        = {{ESTHER-ineq: Epidemiological Statistics Toolkit for Health Inequality Estimation and Reporting in Python}},
+  year         = {2026},
+  version      = {0.1.0},
+  url          = {https://github.com/ahernandezv/ESTHER-ineq}
+}
+```
 
 ## Acknowledgments
 

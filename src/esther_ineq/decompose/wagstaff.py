@@ -24,7 +24,6 @@ from esther_ineq.core.influence import (
     influence_concentration_index,
     influence_rank_functional_raw,
 )
-from esther_ineq.core.ranks import compute_fractional_ranks
 from esther_ineq.core.results import DecompositionResult
 from esther_ineq.core.variance import rao_wu_survey_bootstrap
 from esther_ineq.measures.concentration import _canonical_ci_method, _coerce_survey_container

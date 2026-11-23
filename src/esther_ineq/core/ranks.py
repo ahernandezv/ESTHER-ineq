@@ -8,6 +8,7 @@ indices are 100% invariant to input row ordering.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 

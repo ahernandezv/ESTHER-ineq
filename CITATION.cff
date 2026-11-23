@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use ESTHER-ineq in your research, please cite it using the metadata below."
+type: software
+title: "ESTHER-ineq: Epidemiological Statistics Toolkit for Health Inequality Estimation and Reporting in Python"
+abstract: >-
+  Scientific Python toolkit uniting complex-survey health econometrics (rank-dependent
+  concentration indices, exact influence-function variance, need standardization, horizontal
+  inequity, Wagstaff and RIF-Oaxaca decompositions) and epidemiological surveillance and
+  reporting (all 21 WHO Health Inequality Monitor measures, logistic and Poisson SII/RII,
+  Pelotas equiplots, standardized mortality/morbidity rates, and STROBE-Equity 2025 reporting).
+authors:
+  - family-names: "Hernández-Vásquez"
+    given-names: "Akram"
+    orcid: "https://orcid.org/0000-0003-1431-2526"
+version: "0.1.0"
+date-released: "2026-11-22"
+license: "GPL-3.0-or-later"
+repository-code: "https://github.com/ahernandezv/ESTHER-ineq"
+url: "https://ahernandezv.github.io/ESTHER-ineq/"
+keywords:
+  - epidemiology
+  - health-inequality
+  - health-equity
+  - concentration-index
+  - erreygers
+  - wagstaff
+  - slope-index-of-inequality
+  - who-heat
+  - equiplot
+  - complex-surveys
+  - strobe-equity

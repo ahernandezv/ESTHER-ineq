@@ -244,7 +244,6 @@ def influence_generalized_entropy(
     if mu <= 0:
         raise ValueError("Mean of `y` must be strictly positive for Generalized Entropy.")
 
-    ratio = y_arr / mu
     if np.isclose(alpha, 0.0):
         log_y = np.log(y_arr)
         m_log = float(np.sum(w_norm * log_y))
