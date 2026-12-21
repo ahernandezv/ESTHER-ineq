@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "esther-ineq"
-version = "0.1.0"
-description = "Epidemiological Statistics Toolkit for Health Inequality Estimation and Reporting in Python"
+version = "0.1.1"
+description = "Epidemiologic Statistics for Transparent Health Equity Reporting"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 requires-python = ">=3.10"

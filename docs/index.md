@@ -1,6 +1,6 @@
-# ESTHER-ineq Documentation (`v0.1.0`)
+# ESTHER-ineq Documentation (`v0.1.1`)
 
-Welcome to the documentation of **`ESTHER-ineq`** (*Epidemiological Statistics Toolkit for Health Inequality Estimation and Reporting in Python*).
+Welcome to the documentation of **`ESTHER-ineq`** (*Epidemiologic Statistics for Transparent Health Equity Reporting*).
 
 ## Contents
 

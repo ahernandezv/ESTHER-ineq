@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use ESTHER-ineq in your research, please cite it using the metadata below."
 type: software
-title: "ESTHER-ineq: Epidemiological Statistics Toolkit for Health Inequality Estimation and Reporting in Python"
+title: "ESTHER-ineq: Epidemiologic Statistics for Transparent Health Equity Reporting"
 abstract: >-
   Scientific Python toolkit uniting complex-survey health econometrics (rank-dependent
   concentration indices, exact influence-function variance, need standardization, horizontal
@@ -12,8 +12,8 @@ authors:
   - family-names: "Hernández-Vásquez"
     given-names: "Akram"
     orcid: "https://orcid.org/0000-0003-1431-2526"
-version: "0.1.0"
-date-released: "2026-11-22"
+version: "0.1.1"
+date-released: "2026-12-21"
 license: "GPL-3.0-or-later"
 repository-code: "https://github.com/ahernandezv/ESTHER-ineq"
 url: "https://ahernandezv.github.io/ESTHER-ineq/"

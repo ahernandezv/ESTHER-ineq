@@ -1,6 +1,6 @@
 # ESTHER-ineq
 
-**Epidemiological Statistics Toolkit for Health Inequality Estimation and Reporting in Python**
+**Epidemiologic Statistics for Transparent Health Equity Reporting**
 
 [![PyPI version](https://img.shields.io/pypi/v/esther-ineq.svg)](https://pypi.org/project/esther-ineq/)
 [![CI](https://github.com/ahernandezv/ESTHER-ineq/actions/workflows/ci.yml/badge.svg)](https://github.com/ahernandezv/ESTHER-ineq/actions/workflows/ci.yml)
@@ -12,7 +12,7 @@
 
 ---
 
-## Key Capabilities (`v0.1.0`)
+## Key Capabilities (`v0.1.1`)
 
 1. **Dual First-Class Data Containers (`SurveyHealthData` & `GroupedHealthData`):**
    - Native support for `pandas.DataFrame`, `polars.DataFrame`, and optional `svy.Sample` (`samplics-org/svy`) objects.
@@ -135,9 +135,9 @@ If you use `ESTHER-ineq` in academic research or public health surveillance repo
 ```bibtex
 @software{hernandez_vasquez_esther_ineq_2026,
   author       = {Hern{\'a}ndez-V{\'a}squez, Akram},
-  title        = {{ESTHER-ineq: Epidemiological Statistics Toolkit for Health Inequality Estimation and Reporting in Python}},
+  title        = {{ESTHER-ineq: Epidemiologic Statistics for Transparent Health Equity Reporting}},
   year         = {2026},
-  version      = {0.1.0},
+  version      = {0.1.1},
   url          = {https://github.com/ahernandezv/ESTHER-ineq}
 }
 ```

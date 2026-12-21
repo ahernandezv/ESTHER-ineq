@@ -1,11 +1,11 @@
-"""`ESTHER-ineq`: Epidemiological Statistics Toolkit for Health Inequality Estimation and Reporting in Python.
+"""`ESTHER-ineq`: Epidemiologic Statistics for Transparent Health Equity Reporting.
 
 License: GNU General Public License v3.0 or later (GPL-3.0-or-later).
 """
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from esther_ineq import core, datasets, decompose, measures, plots, report, standardize
 from esther_ineq.core.containers import GroupedHealthData, SurveyHealthData

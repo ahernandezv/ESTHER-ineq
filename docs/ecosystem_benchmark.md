@@ -6,7 +6,7 @@ This document summarizes the cross-ecosystem audit of health inequality packages
 
 ## 1. Cross-Language Feature Matrix
 
-| Methodological Capability | R (CRAN) | Stata (SSC / DASP) | Python (prior to `ESTHER-ineq`) | `ESTHER-ineq` (`v0.1.0`) |
+| Methodological Capability | R (CRAN) | Stata (SSC / DASP) | Python (prior to `ESTHER-ineq`) | `ESTHER-ineq` (`v0.1.1`) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Concentration indices (`CI`, `GC`, `Wagstaff`, `Erreygers`)** | `rineq`, `SurveyNCD`, `inequality`, `ICEHmeasures` | `conindex`, `concindc`, `DASP` | **Absent** | **Yes** (plus tie-integrated `Extended` and `Symmetric` indices) |
 | **Influence-function complex survey variance** | `convey` (univariate only); absent in `rineq::ci` | `lorenz`, `DASP`, `rifvar` (`conindex` omits $\operatorname{Var}(\hat{\mu})$ and rank variance) | **Absent** (`svy` has no inequality metrics) | **Yes** (`vce="if"` default + `convenient` / `newey` / `replicate` / `bootstrap`) |

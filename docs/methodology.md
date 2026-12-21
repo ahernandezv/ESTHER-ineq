@@ -1,6 +1,6 @@
 # Mathematical and Statistical Methodology
 
-This document details the mathematical formulations implemented in `ESTHER-ineq` (`v0.1.0`).
+This document details the mathematical formulations implemented in `ESTHER-ineq` (`v0.1.1`).
 
 ---
 
